@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>BrowserOS Lite</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- boot screen -->
+        <div id="boot-screen">
+            <div class="boot-content">
+                <div class="boot-title">BrowserOS <span>Lite</span></div>
+                <div class="boot-bar-wrap">
+                    <div class="boot-bar">
+                        <div class="boot-progress"></div>
+                    </div>
+                </div>
+                <div class="boot-sub">starting up…</div>
+            </div>
+        </div>
+
+        <!-- desktop -->
+        <div id="desktop">
+            <!-- desktop icons -->
+            <div id="desktop-icons">
+                <div class="desktop-icon" data-app="notes">
+                    <div class="icon-img" data-icon="notes" data-size="36"></div>
+                    <span>Notes</span>
+                </div>
+                <div class="desktop-icon" data-app="terminal">
+                    <div class="icon-img" data-icon="terminal" data-size="36"></div>
+                    <span>Terminal</span>
+                </div>
+                <div class="desktop-icon" data-app="files">
+                    <div class="icon-img" data-icon="folder" data-size="36"></div>
+                    <span>Files</span>
+                </div>
+                <div class="desktop-icon" data-app="settings">
+                    <div class="icon-img" data-icon="settings" data-size="36"></div>
+                    <span>Settings</span>
+                </div>
+            </div>
+
+            <!-- window container -->
+            <div id="windows-container"></div>
+        </div>
+        <!-- end desktop -->
+
+        <!-- taskbar -->
+        <div id="taskbar">
+            <button id="start-btn" title="Start Menu (Ctrl+Escape)">
+                <span data-icon="logo" data-size="16"></span>
+                Start
+            </button>
+
+            <div class="taskbar-sep"></div>
+
+            <div id="taskbar-apps"></div>
+
+            <div id="taskbar-clock">
+                <div id="clock-time">00:00</div>
+                <div id="clock-date">Mon Jan 1</div>
+            </div>
+        </div>
+
+        <!-- start menu -->
+        <div id="start-menu" class="hidden">
+            <div class="start-header">
+                <div class="start-avatar">U</div>
+                <div>
+                    <div class="start-user">User</div>
+                    <div class="start-user-sub">Logged in on this browser</div>
+                </div>
+            </div>
+
+            <div class="start-search-wrap">
+                <input
+                    class="start-search"
+                    id="start-search"
+                    type="text"
+                    placeholder="Search apps…"
+                />
+            </div>
+
+            <div class="start-apps" id="start-apps">
+                <div class="start-item" data-app="notes">
+                    <span class="start-item-icon" data-icon="notes" data-size="24"></span>
+                    <div>
+                        <div class="start-item-label">Notes</div>
+                        <div class="start-item-sub">Saves as you type</div>
+                    </div>
+                </div>
+                <div class="start-item" data-app="terminal">
+                    <span class="start-item-icon" data-icon="terminal" data-size="24"></span>
+                    <div>
+                        <div class="start-item-label">Terminal</div>
+                        <div class="start-item-sub">Type help to get started</div>
+                    </div>
+                </div>
+                <div class="start-item" data-app="files">
+                    <span class="start-item-icon" data-icon="folder" data-size="24"></span>
+                    <div>
+                        <div class="start-item-label">Files</div>
+                        <div class="start-item-sub">Your folders and files</div>
+                    </div>
+                </div>
+                <div class="start-item" data-app="settings">
+                    <span class="start-item-icon" data-icon="settings" data-size="24"></span>
+                    <div>
+                        <div class="start-item-label">Settings</div>
+                        <div class="start-item-sub">
+                            Wallpaper, colours, storage
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="start-footer">
+                <button class="start-footer-btn" id="shutdown-btn">
+                    Shut down
+                </button>
+            </div>
+        </div>
+
+        <!-- notification area -->
+        <div id="notification-area"></div>
+
+        <!-- scripts -->
+        <script src="app.js"></script>
+        <script src="apps/notes.js"></script>
+        <script src="apps/terminal.js"></script>
+        <script src="apps/settings.js"></script>
+        <script src="apps/files.js"></script>
+    </body>
+</html>
